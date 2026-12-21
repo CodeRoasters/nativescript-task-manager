@@ -1,0 +1,10 @@
+<ActionBar title="Mis tareas"><ActionItem text="Menu" (tap)="openDrawer()" ios.position="left" android.position="actionBar" /></ActionBar>
+<ScrollView><StackLayout padding="20">
+ <Label [text]="platformMessage" *ngIf="platformMessage" />
+ <StackLayout *ngFor="let task of tasks" class="task-card">
+  <Label [text]="task.title" class="task-title" textWrap="true" />
+  <Label [text]="task.description" textWrap="true" />
+  <Button [text]="task.completed ? 'Completada' : 'Pendiente'" (tap)="toggle(task)" />
+ </StackLayout>
+ <Button text="Nueva tarea" [nsRouterLink]="['/tasks/create']" />
+</StackLayout></ScrollView>

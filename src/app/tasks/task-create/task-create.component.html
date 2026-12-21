@@ -1,0 +1,2 @@
+<ActionBar title="Nueva tarea"><ActionItem text="Menu" (tap)="openDrawer()" ios.position="left" android.position="actionBar" /></ActionBar>
+<StackLayout padding="20"><TextField hint="Titulo" [(ngModel)]="title" /><TextView hint="Descripcion" [(ngModel)]="description" height="100" /><Label [text]="error" color="red" /><Button text="Guardar" (tap)="save()" /></StackLayout>
