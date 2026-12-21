@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-export interface Task { id: number; title: string; description: string; completed: boolean; }
+export interface Task { id: number; title: string; description: string; completed: boolean; priority?: string; }
 @Injectable()
 export class TaskService {
  private nextId = 3;

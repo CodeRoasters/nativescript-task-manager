@@ -1,10 +1,8 @@
-<ActionBar title="Mis tareas"><ActionItem text="Menu" (tap)="openDrawer()" ios.position="left" android.position="actionBar" /></ActionBar>
-<ScrollView><StackLayout padding="20">
- <Label [text]="platformMessage" *ngIf="platformMessage" />
- <StackLayout *ngFor="let task of tasks" class="task-card">
-  <Label [text]="task.title" class="task-title" textWrap="true" />
-  <Label [text]="task.description" textWrap="true" />
-  <Button [text]="task.completed ? 'Completada' : 'Pendiente'" (tap)="toggle(task)" />
- </StackLayout>
- <Button text="Nueva tarea" [nsRouterLink]="['/tasks/create']" />
-</StackLayout></ScrollView>
+<ActionBar title="Mis tareas"><ActionItem text="Menu" (tap)="openDrawer()" /></ActionBar>
+<GridLayout rows="auto,auto,*,auto,auto" padding="12">
+ <TextField row="0" hint="Buscar tareas" [(ngModel)]="query" />
+ <Label row="1" [text]="platformMessage" />
+ <PullToRefresh row="2" (refresh)="refresh($event)"><ListView [items]="filtered" (itemTap)="detail($event)"><ng-template let-task="item"><FlexboxLayout alignItems="center" padding="8"><StackLayout flexGrow="1"><Label [text]="task.title" textWrap="true"/><Label [text]="task.priority || 'Sin prioridad'"/></StackLayout><Button text="Prioridad" (tap)="priority(task)"/></FlexboxLayout></ng-template></ListView></PullToRefresh>
+ <StackLayout row="3" orientation="horizontal"><Label *ngFor="let status of ['Pendientes','Completadas']" [text]="status" margin="8"/></StackLayout>
+ <GridLayout row="4" columns="*,auto"><Button text="Nueva tarea" [nsRouterLink]="['/tasks/create']"/><Button col="1" text="⟳" (tap)="animate($event)" (longPress)="help()"/></GridLayout>
+</GridLayout>

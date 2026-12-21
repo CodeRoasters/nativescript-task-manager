@@ -1,0 +1,1 @@
+<ActionBar title="Detalle de tarea"/><StackLayout padding="20"><StackLayout *ngIf="task"><Label [text]="task.title" textWrap="true"/><Label [text]="task.description" textWrap="true"/><Label [text]="task.priority || 'Sin prioridad'"/><Button [text]="task.completed ? 'Completada' : 'Pendiente'" (tap)="toggle()"/></StackLayout><Button text="Volver" (tap)="back()"/></StackLayout>

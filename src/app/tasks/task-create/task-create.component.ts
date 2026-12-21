@@ -7,6 +7,6 @@ import { TaskService } from '../../services/task.service';
 export class TaskCreateComponent {
  title = ''; description = ''; error = '';
  constructor(private service: TaskService, private router: RouterExtensions) {}
- save() { if (!this.title.trim()) { this.error = 'Ingresa un titulo'; return; } this.service.addTask(this.title.trim(),this.description.trim()); this.title=''; this.description=''; this.error=''; this.router.navigate(['/tasks/list']); }
+ save() { if (this.title.trim().length < 3) { this.error = 'Ingresa un titulo'; return; } this.service.addTask(this.title.trim(),this.description.trim()); this.title=''; this.description=''; this.error=''; this.router.navigate(['/tasks/list']); }
  openDrawer() { (Application.getRootView() as RadSideDrawer).showDrawer(); }
 }
