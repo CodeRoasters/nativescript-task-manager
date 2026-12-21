@@ -1,6 +1,6 @@
 {
   "name": "nativescript-task-manager",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
   "main": "./src/main.ts",
   "scripts": {
@@ -8,7 +8,8 @@
     "ios": "ns run ios",
     "web": "ng serve",
     "build:web": "ng build",
-    "api": "npm --prefix backend start"
+    "api": "npm --prefix backend start",
+    "test": "esbuild tests/reading.reducer.spec.ts --bundle --platform=browser --outfile=.test-build/reading.spec.js && karma start karma.conf.cjs --single-run"
   },
   "dependencies": {
     "@angular/core": "~15.2.0",
@@ -26,7 +27,12 @@
     "tslib": "^2.4.0",
     "@nativescript-community/ui-pulltorefresh": "^2.5.0",
     "nativescript-toast": "^2.0.0",
-    "redux": "^4.2.1"
+    "redux": "^4.2.1",
+    "@nativescript/firebase-core": "^3.0.0",
+    "@nativescript/firebase-messaging": "^3.0.0",
+    "@nativescript/social-share": "^2.0.0",
+    "@nativescript/camera": "^5.0.0",
+    "@nativescript/google-maps": "^1.0.0"
   },
   "devDependencies": {
     "@angular/compiler-cli": "~15.2.0",
@@ -35,6 +41,13 @@
     "@nativescript/android": "~8.5.0",
     "@nativescript/ios": "~8.5.0",
     "@nativescript/webpack": "~5.0.0",
-    "typescript": "~4.9.5"
+    "typescript": "~4.9.5",
+    "jasmine-core": "^5.1.0",
+    "karma": "^6.4.0",
+    "karma-jasmine": "^5.1.0",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-junit-reporter": "^2.0.1",
+    "esbuild": "^0.24.0",
+    "@types/jasmine": "^5.1.0"
   }
 }
