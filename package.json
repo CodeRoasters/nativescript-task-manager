@@ -1,13 +1,14 @@
 {
   "name": "nativescript-task-manager",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "main": "./src/main.ts",
   "scripts": {
     "android": "ns run android",
     "ios": "ns run ios",
     "web": "ng serve",
-    "build:web": "ng build"
+    "build:web": "ng build",
+    "api": "npm --prefix backend start"
   },
   "dependencies": {
     "@angular/core": "~15.2.0",
@@ -24,7 +25,8 @@
     "zone.js": "~0.12.0",
     "tslib": "^2.4.0",
     "@nativescript-community/ui-pulltorefresh": "^2.5.0",
-    "nativescript-toast": "^2.0.0"
+    "nativescript-toast": "^2.0.0",
+    "redux": "^4.2.1"
   },
   "devDependencies": {
     "@angular/compiler-cli": "~15.2.0",

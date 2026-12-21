@@ -1,6 +1,9 @@
 <RadSideDrawer #drawer>
  <StackLayout tkDrawerContent backgroundColor="#17243b" padding="20">
   <Label text="Task Manager" color="white" fontSize="24" marginBottom="24" />
+  <Button text="Inicio" (tap)="go('/tasks/home')" />
+  <Button text="Favoritos" (tap)="go('/tasks/favorites')" />
+  <Button text="Settings" (tap)="go('/tasks/settings')" />
   <Button text="Mis tareas" (tap)="go('/tasks/list')" />
   <Button text="Nueva tarea" (tap)="go('/tasks/create')" />
  </StackLayout>
